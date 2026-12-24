@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f4f7">
+    <meta name="description" content="Thuliyam — Interactive quantum simulations anyone can drag, play, and understand.">
+    <title>Thuliyam — Quantum, made visual</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
+    <script src="{{ url_for('static', filename='script.js') }}?v=50" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/" aria-label="Thuliyam home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.5C12 2.5 5 9.5 5 14.5C5 18.366 8.13401 21.5 12 21.5V2.5Z" fill="currentColor"/>
+                    <path d="M12 2.5C12 2.5 19 9.5 19 14.5C19 18.366 15.866 21.5 12 21.5" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span>thuliyam</span>
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a class="nav-link active" href="#demos">Simulations</a>
+            <a class="nav-link" href="#about">How it runs</a>
+        </nav>
+
+        <span class="sim-badge" title="Runs genuine quantum circuits locally on your CPU using Qiskit Aer">
+            <span class="status-dot"></span>
+            Local Qiskit Aer Simulator
+        </span>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">PLAY · DRAG · SEE QUANTUM</span>
+                <h1>Quantum,<br>made <span>visual.</span></h1>
+                <p>
+                    Five bite-sized interactive simulations built so even an 8th grader
+                    can drag blocks, watch light particles fly, and truly get how
+                    quantum computing works.
+                </p>
+                <a class="primary-button" href="#demos">
+                    Open simulations
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <div class="hero-note">
+                    <span class="note-line"></span>
+                    Five distinct ideas. Zero overlap.
+                </div>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="orbit orbit-three"></div>
+                <div class="orb orb-main"></div>
+                <div class="orb orb-small orb-one"></div>
+                <div class="orb orb-small orb-two"></div>
+                <div class="orb orb-small orb-three"></div>
+                <div class="art-caption">Drag blocks. Watch physics happen.</div>
+            </div>
+        </section>
+
+        <section class="section" id="demos">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">THE 5 SIMULATIONS</span>
+                    <h2>Pick a lab to play with.</h2>
+                    <p>Every simulation runs real circuits on Qiskit Aer behind the scenes.</p>
+                </div>
+                <span class="count-label" id="demo-count">05 Simulations</span>
+            </div>
+
+            <div class="demo-grid" id="demo-grid">
+                <div class="loading-card">Loading simulations…</div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="about-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.5C12 2.5 5 9.5 5 14.5C5 18.366 8.13401 21.5 12 21.5V2.5Z" fill="#1f1f1f"/>
+                    <path d="M12 2.5C12 2.5 19 9.5 19 14.5C19 18.366 15.866 21.5 12 21.5" stroke="#1f1f1f" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div>
+                <span class="eyebrow">HONEST NOTE</span>
+                <h2>Real circuits, simulated locally.</h2>
+                <p>
+                    Thuliyam uses <strong>Qiskit Aer</strong> on your own computer to simulate
+                    quantum circuits faithfully — it does not connect to physical quantum
+                    hardware. Every demo keeps things visual first, with a collapsible
+                    <em>"Peek Under the Hood"</em> panel if you want to inspect the real circuit.
+                </p>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <a class="brand footer-brand" href="/">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2.5C12 2.5 5 9.5 5 14.5C5 18.366 8.13401 21.5 12 21.5V2.5Z" fill="currentColor"/>
+                        <path d="M12 2.5C12 2.5 19 9.5 19 14.5C19 18.366 15.866 21.5 12 21.5" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>thuliyam</span>
+            </a>
+            <span class="footer-meta">v0.3.0 · Powered by Flask &amp; Qiskit Aer</span>
+        </footer>
+    </main>
+</body>
+</html>

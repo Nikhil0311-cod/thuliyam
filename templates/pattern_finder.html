@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Finder · Thuliyam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
+    <script src="{{ url_for('static', filename='pattern_finder.js') }}?v=50" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">←</span>
+            <span>thuliyam</span>
+        </a>
+        <span class="sim-badge"><span class="status-dot"></span>Local Qiskit Aer Simulator</span>
+    </header>
+
+    <main class="demo-page">
+        <div class="demo-header">
+            <div>
+                <span class="eyebrow">DEMO 02 · QUANTUM SPOTLIGHT (GROVER'S SEARCH)</span>
+                <h1>Pattern Finder</h1>
+                <p class="lead">Drag the <strong>Golden Key</strong> into any vault, then watch the quantum wave flip it upside-down and boost it to ~100%!</p>
+            </div>
+        </div>
+
+        <section class="sim-card">
+            <div class="sim-controls-row">
+                <label>Spotlight rounds:
+                    <select id="iteration-count" class="sim-select">
+                        <option value="1" selected>1 round (best for 4 vaults!)</option>
+                        <option value="2">2 rounds (over-rotates!)</option>
+                        <option value="3">3 rounds (watch it cycle)</option>
+                    </select>
+                </label>
+                <button id="run-search" class="sim-btn" type="button">Run Quantum Spotlight</button>
+            </div>
+
+            <div class="sim-stage" id="grover-stage" style="min-height: 310px;">
+                <span class="sim-stage-hint">Drag the Golden Key onto any vault (or click a vault)</span>
+
+                <!-- Draggable golden key badge -->
+                <div id="target-key" class="draggable-block" title="Drag onto a vault to hide the prize there"
+                     style="position:absolute;right:18px;top:10px;padding:6px 12px;border-radius:999px;background:#fff3c4;border:2px solid #c89d28;font-size:12px;font-weight:700;z-index:20;">
+                    🔑 Target Key
+                </div>
+
+                <div class="vault-grid" id="vault-grid">
+                    <div class="vault-card" data-state="00">
+                        <div style="font-size:12px;font-weight:700;color:#706d76;">Vault A (00)</div>
+                        <div class="amp-track"><div class="amp-zero-line"></div><div class="amp-bar positive" id="bar-00" style="height:0%;"></div></div>
+                        <div id="amp-text-00" style="font-size:12px;font-weight:700;">wave 0.00</div>
+                        <div id="prob-text-00" style="font-size:11px;color:#706d76;">0% chance</div>
+                    </div>
+                    <div class="vault-card" data-state="01">
+                        <div style="font-size:12px;font-weight:700;color:#706d76;">Vault B (01)</div>
+                        <div class="amp-track"><div class="amp-zero-line"></div><div class="amp-bar positive" id="bar-01" style="height:0%;"></div></div>
+                        <div id="amp-text-01" style="font-size:12px;font-weight:700;">wave 0.00</div>
+                        <div id="prob-text-01" style="font-size:11px;color:#706d76;">0% chance</div>
+                    </div>
+                    <div class="vault-card is-target" data-state="10">
+                        <div style="font-size:12px;font-weight:700;color:#706d76;">Vault C (10)</div>
+                        <div class="amp-track"><div class="amp-zero-line"></div><div class="amp-bar positive" id="bar-10" style="height:0%;"></div></div>
+                        <div id="amp-text-10" style="font-size:12px;font-weight:700;">wave 0.00</div>
+                        <div id="prob-text-10" style="font-size:11px;color:#706d76;">0% chance</div>
+                    </div>
+                    <div class="vault-card" data-state="11">
+                        <div style="font-size:12px;font-weight:700;color:#706d76;">Vault D (11)</div>
+                        <div class="amp-track"><div class="amp-zero-line"></div><div class="amp-bar positive" id="bar-11" style="height:0%;"></div></div>
+                        <div id="amp-text-11" style="font-size:12px;font-weight:700;">wave 0.00</div>
+                        <div id="prob-text-11" style="font-size:11px;color:#706d76;">0% chance</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="playback-bar">
+                <button id="play-pause-btn" class="sim-btn secondary sm" type="button" disabled>Play</button>
+                <button id="step-btn" class="sim-btn secondary sm" type="button" disabled>Step →</button>
+                <button id="reset-btn" class="sim-btn secondary sm" type="button" disabled>Reset</button>
+                <span class="spacer"></span>
+                <span id="stage-counter" style="font-size:12px;font-weight:600;color:#706d76;">Step 0 / 0</span>
+            </div>
+
+            <div id="live-caption" class="live-caption">
+                Pick a vault with the <strong>Golden Key</strong> (currently <strong>Vault C · 10</strong>) and press <strong>Run Quantum Spotlight</strong>.
+            </div>
+
+            <div class="metric-strip">
+                <div class="metric-pill"><div class="k">Hidden In</div><div class="v" id="metric-target">Vault C</div></div>
+                <div class="metric-pill"><div class="k">Top Result (Aer)</div><div class="v" id="metric-top">—</div></div>
+                <div class="metric-pill"><div class="k">Quantum Rounds</div><div class="v" id="metric-rounds">—</div></div>
+                <div class="metric-pill"><div class="k">Normal Search Avg</div><div class="v">~2 tries</div></div>
+            </div>
+        </section>
+
+        <details class="hood-details">
+            <summary>Peek Under the Hood: Real Qiskit Grover Circuit &amp; Shot Counts</summary>
+            <div class="hood-body">
+                <div id="circuit-svg-box"><p style="color:#706d76;font-size:13px;">Run a search to inspect the real Qiskit circuit.</p></div>
+                <pre id="counts-box" class="circuit-ascii" style="margin-top:12px;">No shot counts yet.</pre>
+            </div>
+        </details>
+    </main>
+</body>
+</html>

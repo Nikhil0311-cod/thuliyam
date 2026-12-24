@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spooky Link · Thuliyam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
+    <script src="{{ url_for('static', filename='spooky_link.js') }}?v=50" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">←</span>
+            <span>thuliyam</span>
+        </a>
+        <span class="sim-badge"><span class="status-dot"></span>Local Qiskit Aer Simulator</span>
+    </header>
+
+    <main class="demo-page">
+        <div class="demo-header">
+            <div>
+                <span class="eyebrow">DEMO 03 · TWIN PARTICLES (BELL STATES)</span>
+                <h1>Spooky Link</h1>
+                <p class="lead">Drag Alice and Bob's detectors apart — no matter the distance, entangled twin particles snap into agreement instantly!</p>
+            </div>
+        </div>
+
+        <section class="sim-card">
+            <div class="sim-controls-row">
+                <button class="sim-btn secondary sm bell-btn active" data-state="phi_plus" type="button">Twin Match (Φ⁺)</button>
+                <button class="sim-btn secondary sm bell-btn" data-state="phi_minus" type="button">Twin Match · Phase (Φ⁻)</button>
+                <button class="sim-btn secondary sm bell-btn" data-state="psi_plus" type="button">Opposites (Ψ⁺)</button>
+                <button class="sim-btn secondary sm bell-btn" data-state="psi_minus" type="button">Opposites · Phase (Ψ⁻)</button>
+                <button id="fire-btn" class="sim-btn" type="button">Fire Twin Particles</button>
+            </div>
+
+            <div class="sim-stage" id="bell-stage" style="height: 290px;">
+                <span class="sim-stage-hint">Drag Alice &amp; Bob anywhere on the stage!</span>
+
+                <svg id="bell-svg" viewBox="0 0 800 290"
+                     style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+                    <path id="tether-path" d="M 150 155 Q 400 120 650 155"
+                          fill="none" stroke="#8f917c" stroke-width="3" stroke-dasharray="7 6"/>
+                    <line id="line-alice" x1="400" y1="155" x2="150" y2="155" stroke="#bac8e0" stroke-width="2" opacity="0.7"/>
+                    <line id="line-bob" x1="400" y1="155" x2="650" y2="155" stroke="#bac8e0" stroke-width="2" opacity="0.7"/>
+                </svg>
+
+                <!-- Central Entangler -->
+                <div id="entangler-node"
+                     style="position:absolute;left:calc(50% - 44px);top:calc(50% - 38px);width:88px;height:76px;border-radius:50%;background:#1f1f1f;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;box-shadow:0 8px 20px rgba(31,31,31,0.18);z-index:5;">
+                    <span style="font-size:18px;">✨</span>
+                    <span>Twin Maker</span>
+                </div>
+
+                <!-- Draggable Alice Detector -->
+                <div id="alice-detector" class="draggable-block"
+                     style="position:absolute;left:36px;top:105px;width:120px;padding:12px 10px;border-radius:16px;background:#fff;border:2px solid #1f1f1f;text-align:center;z-index:10;">
+                    <div style="font-size:12px;font-weight:700;color:#706d76;">Alice Lab</div>
+                    <div id="alice-readout" style="font-size:32px;font-weight:800;margin:4px 0;">?</div>
+                    <div style="font-size:10px;color:#706d76;">drag me</div>
+                </div>
+
+                <!-- Draggable Bob Detector -->
+                <div id="bob-detector" class="draggable-block"
+                     style="position:absolute;right:36px;top:105px;width:120px;padding:12px 10px;border-radius:16px;background:#fff;border:2px solid #1f1f1f;text-align:center;z-index:10;">
+                    <div style="font-size:12px;font-weight:700;color:#706d76;">Bob Lab</div>
+                    <div id="bob-readout" style="font-size:32px;font-weight:800;margin:4px 0;">?</div>
+                    <div style="font-size:10px;color:#706d76;">drag me</div>
+                </div>
+            </div>
+
+            <div class="playback-bar">
+                <button id="play-pause-btn" class="sim-btn secondary sm" type="button" disabled>Play Trials</button>
+                <button id="step-btn" class="sim-btn secondary sm" type="button" disabled>Next Pair →</button>
+                <button id="reset-btn" class="sim-btn secondary sm" type="button" disabled>Reset</button>
+                <span class="spacer"></span>
+                <span id="trial-counter" style="font-size:12px;font-weight:600;color:#706d76;">Distance: normal</span>
+            </div>
+
+            <div id="live-caption" class="live-caption">
+                Pick a twin rule above and press <strong>Fire Twin Particles</strong> to watch Alice and Bob measure linked outcomes.
+            </div>
+
+            <!-- Live 4-bar histogram -->
+            <div class="metric-strip" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="metric-pill">
+                    <div class="k">Both 0 (00)</div>
+                    <div class="v" id="hist-00">0%</div>
+                    <div style="height:6px;background:#e3e0e8;border-radius:99px;margin-top:6px;overflow:hidden;"><div id="hbar-00" style="width:0%;height:100%;background:#5b7bb2;transition:width 400ms ease;"></div></div>
+                </div>
+                <div class="metric-pill">
+                    <div class="k">0 &amp; 1 (01)</div>
+                    <div class="v" id="hist-01">0%</div>
+                    <div style="height:6px;background:#e3e0e8;border-radius:99px;margin-top:6px;overflow:hidden;"><div id="hbar-01" style="width:0%;height:100%;background:#c89d28;transition:width 400ms ease;"></div></div>
+                </div>
+                <div class="metric-pill">
+                    <div class="k">1 &amp; 0 (10)</div>
+                    <div class="v" id="hist-10">0%</div>
+                    <div style="height:6px;background:#e3e0e8;border-radius:99px;margin-top:6px;overflow:hidden;"><div id="hbar-10" style="width:0%;height:100%;background:#c89d28;transition:width 400ms ease;"></div></div>
+                </div>
+                <div class="metric-pill">
+                    <div class="k">Both 1 (11)</div>
+                    <div class="v" id="hist-11">0%</div>
+                    <div style="height:6px;background:#e3e0e8;border-radius:99px;margin-top:6px;overflow:hidden;"><div id="hbar-11" style="width:0%;height:100%;background:#5b7bb2;transition:width 400ms ease;"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <details class="hood-details">
+            <summary>Peek Under the Hood: Real Qiskit Bell Circuit &amp; Counts</summary>
+            <div class="hood-body">
+                <div id="circuit-svg-box"><p style="color:#706d76;font-size:13px;">Fire twin particles to view the real Qiskit circuit.</p></div>
+                <pre id="counts-box" class="circuit-ascii" style="margin-top:12px;">No shot counts yet.</pre>
+            </div>
+        </details>
+    </main>
+</body>
+</html>

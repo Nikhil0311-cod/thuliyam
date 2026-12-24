@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Lock · Thuliyam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
+    <script src="{{ url_for('static', filename='message_lock.js') }}?v=50" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">←</span>
+            <span>thuliyam</span>
+        </a>
+        <span class="sim-badge"><span class="status-dot"></span>Local Qiskit Aer Simulator</span>
+    </header>
+
+    <main class="demo-page">
+        <div class="demo-header">
+            <div>
+                <span class="eyebrow">DEMO 01 · SPY-PROOF SECRET CODE (BB84)</span>
+                <h1>Message Lock</h1>
+                <p class="lead">Alice sends light flashes to Bob through colored filters. Drag <strong>Spy Eve</strong> onto the cable to see how physics catches her red-handed.</p>
+            </div>
+        </div>
+
+        <section class="sim-card">
+            <div class="sim-controls-row">
+                <label>Light flashes:
+                    <select id="qubit-count" class="sim-select">
+                        <option value="8">8 flashes (fast)</option>
+                        <option value="16" selected>16 flashes</option>
+                        <option value="24">24 flashes</option>
+                        <option value="32">32 flashes</option>
+                    </select>
+                </label>
+                <button id="eve-toggle-btn" class="sim-btn secondary" type="button">🕵️ Spy Eve: OFF</button>
+                <button id="run-bb84" class="sim-btn" type="button">Send Light Flashes</button>
+            </div>
+
+            <div class="sim-stage" id="bb84-stage" style="height: 290px;">
+                <span class="sim-stage-hint">Drag Spy Eve onto the wire ↓</span>
+
+                <svg id="bb84-svg" viewBox="0 0 800 290" preserveAspectRatio="none"
+                     style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+                    <line id="fiber-line" x1="120" y1="190" x2="680" y2="190"
+                          stroke="#8e8a9f" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="120" y1="190" x2="680" y2="190"
+                          stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 8" opacity="0.7"/>
+                    <rect id="eve-drop-zone" x="340" y="150" width="120" height="80" rx="16"
+                          fill="none" stroke="#c8524a" stroke-width="2" stroke-dasharray="5 5" opacity="0.35"/>
+                </svg>
+
+                <!-- Alice Block -->
+                <div style="position:absolute;left:24px;top:148px;width:108px;padding:12px 8px;border-radius:16px;background:#fff;border:2px solid #1f1f1f;text-align:center;">
+                    <div style="font-size:18px;">👩‍💻</div>
+                    <div style="font-weight:700;font-size:13px;">Alice</div>
+                    <div id="alice-filter-badge" style="font-size:11px;color:#706d76;margin-top:2px;">Filter: —</div>
+                </div>
+
+                <!-- Bob Block -->
+                <div style="position:absolute;right:24px;top:148px;width:108px;padding:12px 8px;border-radius:16px;background:#fff;border:2px solid #1f1f1f;text-align:center;">
+                    <div style="font-size:18px;">👨‍💻</div>
+                    <div style="font-weight:700;font-size:13px;">Bob</div>
+                    <div id="bob-filter-badge" style="font-size:11px;color:#706d76;margin-top:2px;">Filter: —</div>
+                </div>
+
+                <!-- Draggable Eve Block -->
+                <div id="eve-block" class="draggable-block" title="Drag me onto the fiber wire!"
+                     style="position:absolute;left:calc(50% - 58px);top:24px;width:116px;padding:10px 8px;border-radius:16px;background:#fff;border:2px dashed #706d76;text-align:center;z-index:10;">
+                    <div style="font-size:18px;">🕵️</div>
+                    <div style="font-weight:700;font-size:13px;">Spy Eve</div>
+                    <div id="eve-status-tag" style="font-size:10px;font-weight:700;color:#706d76;">OFF THE WIRE</div>
+                </div>
+            </div>
+
+            <div class="playback-bar">
+                <button id="play-pause-btn" class="sim-btn secondary sm" type="button" disabled>Play</button>
+                <button id="step-btn" class="sim-btn secondary sm" type="button" disabled>Step →</button>
+                <button id="reset-btn" class="sim-btn secondary sm" type="button" disabled>Reset</button>
+                <span class="spacer"></span>
+                <label style="font-size:12px;color:#706d76;">Speed:
+                    <select id="speed-select" class="sim-select" style="padding:4px 8px;font-size:12px;">
+                        <option value="0.5">0.5×</option>
+                        <option value="1" selected>1×</option>
+                        <option value="2">2×</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="live-caption" class="live-caption">
+                Press <strong>Send Light Flashes</strong> to watch Alice and Bob build a secret key — or drag <strong>Spy Eve</strong> onto the wire first!
+            </div>
+
+            <div class="metric-strip">
+                <div class="metric-pill"><div class="k">Matched Filters</div><div class="v" id="metric-sifted">—</div></div>
+                <div class="metric-pill"><div class="k">Errors Found</div><div class="v" id="metric-errors">—</div></div>
+                <div class="metric-pill"><div class="k">Spy Alarm (QBER)</div><div class="v" id="metric-qber">—</div></div>
+                <div class="metric-pill"><div class="k">Secret Key (Hex)</div><div class="v" id="metric-hex" style="font-size:17px;">—</div></div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <span style="font-size:12px;font-weight:700;color:#706d76;">Sifted Key Bits (only kept when Alice &amp; Bob picked the same filter):</span>
+                <div id="key-strip" class="key-strip"></div>
+            </div>
+        </section>
+
+        <!-- Compact message lock/unlock toy -->
+        <section class="sim-card">
+            <h3 style="margin:0 0 10px;font-size:16px;">Try Your Secret Key (Simple XOR Lock)</h3>
+            <div class="sim-controls-row" style="margin-bottom:0;">
+                <input id="secret-msg" type="text" placeholder="Type a secret note (e.g. Meet at 5)" class="sim-select" style="flex:1;min-width:200px;background:#fff;">
+                <input id="secret-key" type="text" placeholder="Quantum hex key auto-fills here" class="sim-select" style="width:180px;background:#fff;">
+                <button id="lock-btn" class="sim-btn sm" type="button">Lock</button>
+                <button id="unlock-btn" class="sim-btn secondary sm" type="button">Unlock</button>
+            </div>
+            <div id="xor-output" class="live-caption" style="margin-top:10px;font-family:Consolas,monospace;font-size:13px;">
+                Locked / unlocked message appears here.
+            </div>
+        </section>
+
+        <details class="hood-details">
+            <summary>Peek Under the Hood: Real Qiskit Circuit &amp; Flash Log</summary>
+            <div class="hood-body">
+                <div id="circuit-svg-box"><p style="color:#706d76;font-size:13px;">Run a simulation to view the real Qiskit circuit.</p></div>
+                <div style="margin-top:14px;overflow-x:auto;">
+                    <table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center;">
+                        <thead>
+                            <tr style="border-bottom:1px solid #e3e0e8;color:#706d76;">
+                                <th style="padding:6px;">#</th>
+                                <th>Alice Bit</th>
+                                <th>Alice Filter</th>
+                                <th>Eve Filter</th>
+                                <th>Bob Filter</th>
+                                <th>Bob Bit</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="flash-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </details>
+    </main>
+</body>
+</html>

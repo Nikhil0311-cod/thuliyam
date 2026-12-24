@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Mover · Thuliyam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
+    <script src="{{ url_for('static', filename='state_mover.js') }}?v=50" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark" aria-hidden="true">←</span>
+            <span>thuliyam</span>
+        </a>
+        <span class="sim-badge"><span class="status-dot"></span>Local Qiskit Aer Simulator</span>
+    </header>
+
+    <main class="demo-page">
+        <div class="demo-header">
+            <div>
+                <span class="eyebrow">DEMO 04 · QUANTUM COPY-PASTE (TELEPORTATION)</span>
+                <h1>State Mover</h1>
+                <p class="lead">Aim Alice's secret qubit arrow, then teleport it to Bob using an entangled pair and just <strong>2 normal bits</strong> — nothing physical flies across!</p>
+            </div>
+        </div>
+
+        <section class="sim-card">
+            <div class="sim-controls-row">
+                <button class="sim-btn secondary sm preset-btn" data-theta="0" data-phi="0" type="button">|0⟩ Up</button>
+                <button class="sim-btn secondary sm preset-btn" data-theta="3.1416" data-phi="0" type="button">|1⟩ Down</button>
+                <button class="sim-btn secondary sm preset-btn" data-theta="1.5708" data-phi="0" type="button">|+⟩ Side</button>
+                <button class="sim-btn secondary sm preset-btn active" data-theta="1.0472" data-phi="0.7854" type="button">Custom Mix</button>
+                <button id="teleport-btn" class="sim-btn" type="button">Teleport State →</button>
+            </div>
+
+            <div class="sim-controls-row" style="margin-bottom:8px;">
+                <label style="flex:1;min-width:200px;">Tilt (θ):
+                    <input id="theta-slider" type="range" min="0" max="3.1416" step="0.05" value="1.05" style="flex:1;">
+                    <span id="theta-val" style="min-width:44px;font-variant-numeric:tabular-nums;">1.05</span>
+                </label>
+                <label style="flex:1;min-width:200px;">Spin (φ):
+                    <input id="phi-slider" type="range" min="0" max="6.2832" step="0.05" value="0.79" style="flex:1;">
+                    <span id="phi-val" style="min-width:44px;font-variant-numeric:tabular-nums;">0.79</span>
+                </label>
+            </div>
+
+            <div class="sim-stage">
+                <div class="bloch-pair">
+                    <div class="bloch-card">
+                        <h3>Alice's Secret Qubit</h3>
+                        <div id="alice-bloch"></div>
+                        <div id="alice-coords" style="font-size:11px;color:#706d76;font-family:Consolas,monospace;">(x, y, z)</div>
+                    </div>
+
+                    <div style="text-align:center;min-width:170px;">
+                        <svg id="teleport-svg" viewBox="0 0 200 130" style="width:190px;height:125px;display:block;margin:0 auto;">
+                            <line x1="15" y1="36" x2="185" y2="36" stroke="#8f917c" stroke-width="3"/>
+                            <text x="100" y="22" text-anchor="middle" font-size="10" font-weight="700" fill="#706d76">ENTANGLED PAIR</text>
+
+                            <line x1="15" y1="96" x2="185" y2="96" stroke="#1f1f1f" stroke-width="2" stroke-dasharray="6 5"/>
+                            <text x="100" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#706d76">2 NORMAL BITS</text>
+                        </svg>
+                        <div style="display:flex;justify-content:center;gap:8px;margin-top:6px;">
+                            <span id="gate-x" class="gate-chip">Bob X</span>
+                            <span id="gate-z" class="gate-chip">Bob Z</span>
+                        </div>
+                    </div>
+
+                    <div class="bloch-card">
+                        <h3>Bob's Rebuilt Qubit</h3>
+                        <div id="bob-bloch"></div>
+                        <div id="bob-coords" style="font-size:11px;color:#706d76;font-family:Consolas,monospace;">Waiting…</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="live-caption" class="live-caption">
+                Adjust <strong>Tilt (θ)</strong> or <strong>Spin (φ)</strong> to aim Alice's arrow, then press <strong>Teleport State →</strong>.
+            </div>
+
+            <div class="metric-strip">
+                <div class="metric-pill"><div class="k">Match Accuracy (Fidelity)</div><div class="v" id="metric-fidelity">—</div></div>
+                <div class="metric-pill"><div class="k">Normal Bits Sent</div><div class="v" id="metric-bits">—</div></div>
+                <div class="metric-pill"><div class="k">Bob's Fix Gates</div><div class="v" id="metric-gates">—</div></div>
+            </div>
+        </section>
+
+        <details class="hood-details">
+            <summary>Peek Under the Hood: Real 3-Qubit Qiskit Circuit &amp; Outcomes</summary>
+            <div class="hood-body">
+                <div id="circuit-svg-box"><p style="color:#706d76;font-size:13px;">Run teleportation to view the real 3-qubit Qiskit circuit.</p></div>
+                <pre id="counts-box" class="circuit-ascii" style="margin-top:12px;">No measurement counts yet.</pre>
+            </div>
+        </details>
+    </main>
+</body>
+</html>
