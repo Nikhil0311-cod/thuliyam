@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function setEveState(on, snapElement = false) {
         eveActive = on;
-        eveToggleBtn.textContent = on ? "🕵️ Spy Eve: ON" : "🕵️ Spy Eve: OFF";
+        eveToggleBtn.innerHTML = `<span class="ui-icon" style="margin-right:4px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>Spy Eve: ${on ? "ON" : "OFF"}`;
         eveToggleBtn.classList.toggle("active", on);
         eveStatusTag.textContent = on ? "ON THE WIRE!" : "OFF THE WIRE";
         eveStatusTag.style.color = on ? "#c8524a" : "#706d76";
@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const qberPct = (simData.qber * 100).toFixed(1);
             if (simData.eavesdropper && simData.errors > 0) {
                 setCaption(
-                    `🚨 Caught! ${simData.errors} wrong bit(s) slipped in (${qberPct}% error rate) because Spy Eve guessed wrong filters.`,
+                    `<span class="status-dot-inline alert"></span>Caught! ${simData.errors} wrong bit(s) slipped in (${qberPct}% error rate) because Spy Eve guessed wrong filters.`,
                     "warn"
                 );
             } else if (simData.eavesdropper) {
@@ -109,7 +109,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 );
             } else {
                 setCaption(
-                    `✅ Clean channel! ${simData.sifted_bits} matching bits kept with 0% errors — ready to lock a secret message.`,
+                    `<span class="status-dot-inline ok"></span>Clean channel! ${simData.sifted_bits} matching bits kept with 0% errors — ready to lock a secret message.`,
                     "good"
                 );
             }

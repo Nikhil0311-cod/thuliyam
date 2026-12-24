@@ -216,7 +216,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
             caption.className = data.found_optimal ? "live-caption good" : "live-caption";
             caption.innerHTML = data.found_optimal
-                ? `✅ QAOA found the optimal split! Cutting <strong>${data.best_quantum_cut} of ${edges.length}</strong> rivalries (green checkmarks on the graph).`
+                ? `<span class="status-dot-inline ok"></span>QAOA found the optimal split! Cutting <strong>${data.best_quantum_cut} of ${edges.length}</strong> rivalries (green checkmarks on the graph).`
                 : `QAOA's top sample cut <strong>${data.best_quantum_cut} of ${edges.length}</strong> (best possible is ${data.exact_max_cut}). Try increasing layers!`;
         } catch (err) {
             caption.className = "live-caption warn";

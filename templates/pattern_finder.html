@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pattern Finder · Thuliyam</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
-    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
-    <script src="{{ url_for('static', filename='pattern_finder.js') }}?v=50" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=51">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=51" defer></script>
+    <script src="{{ url_for('static', filename='pattern_finder.js') }}?v=51" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -26,6 +26,12 @@
             </div>
         </div>
 
+        <section class="explain-strip" aria-label="How this demo works">
+            <div class="explain-step"><span class="step-num">1</span><div><h4>Spread the wave</h4><p>A quantum computer checks all 4 vaults at once with equal waves (+0.50 each).</p></div></div>
+            <div class="explain-step"><span class="step-num">2</span><div><h4>Flip the secret vault</h4><p>The hidden target vault gets tagged by flipping its wave upside-down (negative phase).</p></div></div>
+            <div class="explain-step"><span class="step-num">3</span><div><h4>Boost the winner</h4><p>Reflecting all waves around the average makes the secret vault jump near 100% in 1 round.</p></div></div>
+        </section>
+
         <section class="sim-card">
             <div class="sim-controls-row">
                 <label>Spotlight rounds:
@@ -43,8 +49,9 @@
 
                 <!-- Draggable golden key badge -->
                 <div id="target-key" class="draggable-block" title="Drag onto a vault to hide the prize there"
-                     style="position:absolute;right:18px;top:10px;padding:6px 12px;border-radius:999px;background:#fff3c4;border:2px solid #c89d28;font-size:12px;font-weight:700;z-index:20;">
-                    🔑 Target Key
+                     style="position:absolute;right:18px;top:10px;padding:6px 12px;border-radius:999px;background:#d0bea3;border:1.5px solid #1f1f1f;font-size:12px;font-weight:700;color:#1f1f1f;display:inline-flex;align-items:center;gap:6px;z-index:20;">
+                    <span class="ui-icon" style="width:14px;height:14px;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg></span>
+                    Target Key
                 </div>
 
                 <div class="vault-grid" id="vault-grid">

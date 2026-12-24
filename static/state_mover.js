@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
             countsBox.textContent = `Alice's 2-bit outcomes (${data.shots} shots):\n${JSON.stringify(data.alice_classical_counts, null, 2)}`;
 
             caption.className = "live-caption good";
-            caption.innerHTML = `✅ Teleported! Bob applied <strong>${gateText}</strong> and rebuilt Alice's exact arrow with <strong>${fidPct}% accuracy</strong>.`;
+            caption.innerHTML = `<span class="status-dot-inline ok"></span>Teleported! Bob applied <strong>${gateText}</strong> and rebuilt Alice's exact arrow with <strong>${fidPct}% accuracy</strong>.`;
         } catch (err) {
             caption.className = "live-caption warn";
             caption.textContent = `Error: ${err.message}`;

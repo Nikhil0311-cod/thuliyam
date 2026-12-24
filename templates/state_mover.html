@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>State Mover · Thuliyam</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
-    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
-    <script src="{{ url_for('static', filename='state_mover.js') }}?v=50" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=51">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=51" defer></script>
+    <script src="{{ url_for('static', filename='state_mover.js') }}?v=51" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -25,6 +25,12 @@
                 <p class="lead">Aim Alice's secret qubit arrow, then teleport it to Bob using an entangled pair and just <strong>2 normal bits</strong> — nothing physical flies across!</p>
             </div>
         </div>
+
+        <section class="explain-strip" aria-label="How this demo works">
+            <div class="explain-step"><span class="step-num">1</span><div><h4>Aim Alice's arrow</h4><p>Pick a preset or slide θ and φ to set the secret direction of Alice's qubit on the sphere.</p></div></div>
+            <div class="explain-step"><span class="step-num">2</span><div><h4>Send 2 normal bits</h4><p>Alice mixes her secret qubit with her half of an entangled pair and emails just 2 classic bits to Bob.</p></div></div>
+            <div class="explain-step"><span class="step-num">3</span><div><h4>Rebuild the exact state</h4><p>Using those 2 bits, Bob flips his X/Z gates if needed and matches Alice's arrow with 100% accuracy.</p></div></div>
+        </section>
 
         <section class="sim-card">
             <div class="sim-controls-row">

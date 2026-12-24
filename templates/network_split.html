@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Network Split · Thuliyam</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=50">
-    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=50" defer></script>
-    <script src="{{ url_for('static', filename='network_split.js') }}?v=50" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=51">
+    <script src="{{ url_for('static', filename='sim_kit.js') }}?v=51" defer></script>
+    <script src="{{ url_for('static', filename='network_split.js') }}?v=51" defer></script>
 </head>
 <body>
     <header class="topbar">
@@ -25,6 +25,12 @@
                 <p class="lead">Split 4 people into 2 teams so as many <strong>rivalry lines</strong> as possible are cut! Drag nodes, click lines to toggle rivalries, or click a person to switch their team.</p>
             </div>
         </div>
+
+        <section class="explain-strip" aria-label="How this demo works">
+            <div class="explain-step"><span class="step-num">1</span><div><h4>Build a rivalry map</h4><p>Each line connects two people who should be split onto opposite teams (Blue vs. Peach).</p></div></div>
+            <div class="explain-step"><span class="step-num">2</span><div><h4>Try your own split</h4><p>Click any person to flip their team — every green dashed line with a ✓ is a rivalry you solved.</p></div></div>
+            <div class="explain-step"><span class="step-num">3</span><div><h4>Let QAOA optimize</h4><p>The quantum circuit tunes its angles to boost the probability of landing on the highest-scoring team split.</p></div></div>
+        </section>
 
         <section class="sim-card">
             <div class="sim-controls-row">

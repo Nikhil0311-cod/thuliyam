@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const roundWord = simData.iterations === 1 ? "round" : "rounds";
             if (simData.success) {
                 caption.className = "live-caption good";
-                caption.textContent = `✅ Found ${foundName}! After ${simData.iterations} quantum ${roundWord}, it showed up ${pct}% of the time (${simData.shots} shots).`;
+                caption.innerHTML = `<span class="status-dot-inline ok"></span>Found <strong>${foundName}</strong>! After ${simData.iterations} quantum ${roundWord}, it showed up ${pct}% of the time (${simData.shots} shots).`;
             } else {
                 caption.className = "live-caption warn";
                 caption.textContent = `Over-rotated! With ${simData.iterations} ${roundWord}, the wave swung past ${foundName} and peaked on ${topName} (${pct}%). Try 1 round!`;
