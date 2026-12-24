@@ -59,7 +59,7 @@ function createCard(demo) {
     const footer = document.createElement("div");
     footer.className = "card-bottom";
     const status = document.createElement("span");
-    status.textContent = demo.status || "TRY IT ↗";
+    status.textContent = demo.status || "TRY IT";
     const arrow = document.createElement("span");
     arrow.className = "card-arrow";
     arrow.setAttribute("aria-hidden", "true");

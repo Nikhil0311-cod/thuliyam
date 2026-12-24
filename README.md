@@ -1,27 +1,111 @@
-# Thuliyam (`v0.3.0`)
+<div align="center">
 
-**Quantum, made visual.** Five distinct, animated, draggable quantum simulations built with **Flask** and **Qiskit Aer** — designed so even an 8th–12th grader can drag blocks, watch particles move, and build real intuition.
+# thuliyam
 
-> **Honest note:** Every simulation runs real quantum circuits **locally on your CPU using Qiskit Aer (`AerSimulator`)**. It does not connect to physical quantum hardware.
+### **Quantum, made visual.**
 
-## The 5 Simulations
+Five bite-sized, draggable, animated quantum computing simulations — built so even an **8th grader** can drag blocks, watch light particles fly, and truly understand how quantum physics works.
 
-| # | Name | Quantum Concept | What You Can Drag & Play With |
-| :- | :--- | :--- | :--- |
-| 1 | **Message Lock** (`/message-lock`) | BB84 Quantum Key Distribution | Drag **Spy Eve** onto/off the fiber cable, watch polarized flashes travel & detect wiretapping, then test your secret key with a built-in XOR lock. |
-| 2 | **Pattern Finder** (`/pattern-finder`) | Grover's Search Algorithm | Drag the **Golden Key** into any of 4 vaults and step through real per-iteration wave amplitudes (Oracle flip → Diffusion boost). |
-| 3 | **Spooky Link** (`/spooky-link`) | Bell States / Entanglement | Drag **Alice's & Bob's detectors** anywhere on stage and fire twin particles across all 4 Bell states (`Φ⁺, Φ⁻, Ψ⁺, Ψ⁻`). |
-| 4 | **State Mover** (`/state-mover`) | Quantum Teleportation | Aim Alice's Bloch sphere arrow (`θ`, `φ`), animate the entangled pair + 2 classical bits, and watch Bob's `X`/`Z` correction gates rebuild the exact state. |
-| 5 | **Network Split** (`/network-split`) | QAOA Max-Cut Optimization | Drag 4 graph nodes, toggle rivalry edges, test your own team split, then run a real SciPy-optimized QAOA circuit on Qiskit Aer. |
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-thuliyam.demonstrate.website-1f1f1f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://thuliyam.demonstrate.website)
+[![Qiskit Aer](https://img.shields.io/badge/Engine-Qiskit%20Aer-5b7bb2?style=for-the-badge)](https://qiskit.org)
+[![Flask](https://img.shields.io/badge/Backend-Flask%203-8f917c?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com)
+[![Python](https://img.shields.io/badge/Python-3.12-d0bea3?style=for-the-badge&logo=python&logoColor=1f1f1f)](https://www.python.org)
 
-Every demo includes a collapsible **"Peek Under the Hood"** panel with the real Qiskit circuit SVG and raw measurement counts.
+[**Try it live ↗**](https://thuliyam.demonstrate.website) · [**Explore the 5 Labs**](#-the-5-interactive-labs) · [**Run Locally**](#-run-locally)
+
+</div>
+
+---
+
+<p align="center">
+  <img src="docs/screenshots/hero.jpg" alt="Thuliyam hero — Quantum, made visual." width="92%" />
+</p>
+
+## Why Thuliyam?
+
+Most quantum tutorials are either **walls of math** or **fake browser animations**.
+
+**Thuliyam** bridges the gap:
+- **Drag & interact** — move Spy Eve onto a fiber cable, drop a Golden Key into a vault, stretch entangled labs apart, aim a Bloch sphere, or split a 4-person rivalry graph.
+- **Step-by-step live explanations** — every demo opens with a crisp 3-step guide and a single-sentence live caption written in plain English.
+- **Zero fake mocks** — every simulation executes **real quantum circuits** on **Qiskit Aer (`AerSimulator`)**.
+- **Peek Under the Hood** — collapsible circuit panels show the real Qiskit SVG diagram, tuned angles, and raw shot counts whenever you want to go deeper.
+
+<p align="center">
+  <img src="docs/screenshots/labs.png" alt="Thuliyam 5 distinct quantum simulation labs" width="92%" />
+</p>
+
+---
+
+## The 5 Interactive Labs
+
+Five distinct quantum concepts. **Zero overlap.**
+
+| # | Lab | Real Quantum Concept | What You Can Play With |
+| :-: | :--- | :--- | :--- |
+| **01** | **Message Lock** | **BB84 Quantum Key Distribution** | Drag **Spy Eve** onto/off the fiber cable, watch polarized flashes travel with Play/Pause/Step/Speed, catch wiretappers via QBER, and test your key in a live XOR lock. |
+| **02** | **Pattern Finder** | **Grover's Search Algorithm** | Drag the **Target Key** into any of 4 vaults and step through real per-iteration statevector amplitudes — watch the Oracle flip the wave negative and Diffusion boost it to ~100%. |
+| **03** | **Spooky Link** | **Bell States & Entanglement** | Drag **Alice's & Bob's labs** anywhere on stage as the entanglement tether stretches; fire twin particles across all 4 Bell states (`Φ⁺, Φ⁻, Ψ⁺, Ψ⁻`). |
+| **04** | **State Mover** | **Quantum Teleportation** | Aim Alice's **Bloch sphere** arrow (`θ`, `φ`), send 2 classical bits across the normal wire, and watch Bob's `X`/`Z` fix gates rebuild the exact same state (~100% fidelity). |
+| **05** | **Network Split** | **QAOA Max-Cut Optimization** | Drag 4 nodes, toggle rivalry edges, try beating the optimizer manually, then run a real **SciPy COBYLA + Qiskit Aer QAOA** circuit to find the best team split. |
+
+<p align="center">
+  <img src="docs/screenshots/state-mover.png" alt="State Mover — interactive Quantum Teleportation simulation" width="92%" />
+</p>
+
+---
+
+## Honest Note on Hardware
+
+> Thuliyam runs genuine quantum circuits using **Qiskit Aer (`AerSimulator`)** on a classical server (CPU) — it does **not** connect to physical quantum hardware. Every circuit, amplitude, fidelity score, and shot distribution is mathematically simulated by Qiskit in real time.
+
+---
+
+## Project Structure
+
+```text
+app.py                    # Flask routes & validated JSON APIs
+circuit_utils.py          # Shared Qiskit -> Thuliyam-themed SVG renderer
+bb84_engine.py            # Demo 01: BB84 intercept-resend simulation
+pattern_finder_engine.py  # Demo 02: 2-qubit Grover search + amplitude timeline
+bell_engine.py            # Demo 03: 4 Bell states + single-shot samples
+teleportation_engine.py   # Demo 04: 3-qubit teleportation + Bloch fidelity
+qaoa_engine.py            # Demo 05: Parameterized QAOA Max-Cut optimizer
+static/sim_kit.js         # Shared drag, orb animation, playback & Bloch SVG kit
+static/style.css          # Editorial theme (Porcelain / Hudson / Penna / Sage)
+templates/                # Homepage + 5 interactive demo pages
+```
+
+---
 
 ## Run Locally
 
-```powershell
-# Using the existing virtual environment
-d:\Projects\Thuliyam\.venv\Scripts\python.exe -m pip install -r requirements.txt
-d:\Projects\Thuliyam\.venv\Scripts\python.exe app.py
+```bash
+git clone https://github.com/Nikhil0311-cod/thuliyam.git
+cd thuliyam
+python -m venv .venv
+
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+# macOS / Linux
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+python app.py
 ```
 
-Then open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
+Open **http://127.0.0.1:5000** in your browser.
+
+---
+
+## Built With
+
+- **[Qiskit](https://qiskit.org) & [Qiskit Aer](https://qiskit.github.io/qiskit-aer/)** — real circuit construction, statevectors, and shot sampling
+- **[SciPy](https://scipy.org) & [NumPy](https://numpy.org)** — QAOA angle optimization (`COBYLA`)
+- **[Flask](https://flask.palletsprojects.com) & [Gunicorn](https://gunicorn.org)** — lightweight Python web backend
+- **Vanilla HTML / CSS / JS** — zero-build interactive drag & SVG animation engine (`SimKit`)
+
+<div align="center">
+  <br />
+  <sub>Made to make quantum computing feel playful, honest, and approachable.</sub>
+</div>

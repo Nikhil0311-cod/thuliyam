@@ -21,7 +21,7 @@ DEMOS = [
             "Send polarized light flashes from Alice to Bob — drag a spy onto "
             "the wire to watch quantum physics catch them instantly."
         ),
-        "status": "TRY IT ↗",
+        "status": "TRY IT",
         "icon": "lock",
     },
     {
@@ -33,7 +33,7 @@ DEMOS = [
             "Hide a golden key in one of 4 vaults and watch a quantum wave flip "
             "it upside-down to spot it in a single round."
         ),
-        "status": "TRY IT ↗",
+        "status": "TRY IT",
         "icon": "search",
     },
     {
@@ -45,7 +45,7 @@ DEMOS = [
             "Drag Alice and Bob's detectors apart and fire twin particles that "
             "always agree (or always oppose) no matter how far apart they sit."
         ),
-        "status": "TRY IT ↗",
+        "status": "TRY IT",
         "icon": "link",
     },
     {
@@ -57,7 +57,7 @@ DEMOS = [
             "Aim Alice's secret qubit arrow and send 2 normal bits plus an "
             "entangled link to rebuild the exact same arrow at Bob's lab."
         ),
-        "status": "TRY IT ↗",
+        "status": "TRY IT",
         "icon": "send",
     },
     {
@@ -69,7 +69,7 @@ DEMOS = [
             "Drag 4 nodes and toggle rivalry lines, then see if a real quantum "
             "optimizer beats your own best team split."
         ),
-        "status": "TRY IT ↗",
+        "status": "TRY IT",
         "icon": "network",
     },
 ]
